@@ -1,0 +1,15 @@
+services:
+  influxdb:
+    image: influxdb:2.7
+    ports: ["8086:8086"]
+    volumes: ["influxdb-data:/var/lib/influxdb2"]
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:11.2.0
+    ports: ["3000:3000"]
+    volumes: ["grafana-data:/var/lib/grafana"]
+    depends_on: [influxdb]
+    restart: unless-stopped
+volumes:
+  influxdb-data:
+  grafana-data:

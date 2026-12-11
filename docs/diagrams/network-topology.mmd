@@ -1,0 +1,11 @@
+flowchart TB
+ subgraph LAN[Lab LAN]
+  ESP[ESP32 telemetry]
+  SIM[Python mock publisher]
+  DB[(InfluxDB :8086)]
+  GF[Grafana :3000]
+  ESP -->|HTTP line protocol| DB
+  SIM -->|HTTP line protocol| DB
+  GF -->|Flux query| DB
+ end
+ Browser[Student browser] --> GF

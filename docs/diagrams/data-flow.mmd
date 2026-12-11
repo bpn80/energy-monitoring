@@ -1,0 +1,7 @@
+flowchart LR
+ Sensor[PZEM / ACS712] --> MCU[ESP32 acquisition]
+ MCU --> Convert[Scale, validate, label]
+ Convert --> HTTP[InfluxDB HTTP write]
+ HTTP --> DB[(Time-series bucket)]
+ DB --> Query[Grafana query]
+ Query --> Panel[Dashboard panels]

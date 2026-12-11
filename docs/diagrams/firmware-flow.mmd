@@ -1,0 +1,13 @@
+flowchart TD
+ A([Boot]) --> B[Connect Wi-Fi]
+ B --> C{Connected?}
+ C -- No --> B
+ C -- Yes --> D[Read PZEM or ADC sensor]
+ D --> E{Reading valid?}
+ E -- No --> F[Log sensor error]
+ E -- Yes --> G[Build timestamped fields]
+ G --> H[HTTP write to InfluxDB]
+ H --> I[Log HTTP status]
+ F --> J[Wait interval]
+ I --> J
+ J --> D

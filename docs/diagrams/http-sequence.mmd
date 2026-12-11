@@ -1,0 +1,11 @@
+sequenceDiagram
+ participant S as Sensor
+ participant E as ESP32
+ participant I as InfluxDB
+ participant G as Grafana
+ E->>S: Request/sample measurements
+ S-->>E: Voltage/current/power/energy
+ E->>I: HTTP POST line protocol + token
+ I-->>E: HTTP 204 or error
+ G->>I: Flux query for dashboard range
+ I-->>G: Time-series points
